@@ -1,4 +1,9 @@
-import { StarIcon, ShoppingCartIcon, BookOpenIcon, CalendarIcon } from '@heroicons/react/24/outline';
+import { 
+  StarIcon,
+  CalendarIcon,
+  BookOpenIcon,
+  ShoppingCartIcon
+} from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
 
 const books = [
@@ -76,7 +81,7 @@ const renderStars = (rating: number | null) => {
       i <= rating ? (
         <StarIconSolid key={i} className="h-5 w-5 text-yellow-400" />
       ) : (
-        <StarIcon key={i} className="h-5 w-5 text-gray-300" />
+        <StarIcon key={i} className="h-5 w-5 text-gray-400" />
       )
     );
   }
@@ -89,10 +94,10 @@ export default function BooksPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-100 mb-4">
             Books & Publications
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Comprehensive guides and resources to accelerate your development journey
           </p>
         </div>
@@ -157,12 +162,12 @@ export default function BooksPage() {
           {books.slice(1).map((book) => (
             <div
               key={book.id}
-              className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden"
+              className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden border border-gray-200"
             >
               <div className="aspect-[3/4] bg-gray-200 relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-indigo-500 opacity-20"></div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <BookOpenIcon className="h-16 w-16 text-gray-400" />
+                  <BookOpenIcon className="h-16 w-16 text-gray-500" />
                 </div>
                 {book.status === 'preorder' && (
                   <div className="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium">
@@ -175,7 +180,7 @@ export default function BooksPage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-2">
                   {book.title}
                 </h3>
-                <p className="text-gray-600 text-sm mb-3">
+                <p className="text-gray-700 text-sm mb-3 font-medium">
                   {book.subtitle}
                 </p>
                 
@@ -184,19 +189,19 @@ export default function BooksPage() {
                     <div className="flex items-center">
                       {renderStars(book.rating)}
                     </div>
-                    <span className="text-sm text-gray-600">
+                    <span className="text-sm text-gray-700 font-medium">
                       ({book.reviews} reviews)
                     </span>
                   </div>
                 )}
                 
-                <p className="text-gray-600 text-sm mb-4">
+                <p className="text-gray-700 text-sm mb-4 leading-relaxed">
                   {book.description}
                 </p>
                 
                 <div className="flex flex-wrap gap-2 mb-4">
                   {book.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
+                    <span key={tag} className="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-medium border border-gray-300">
                       {tag}
                     </span>
                   ))}
@@ -208,23 +213,23 @@ export default function BooksPage() {
                       ${book.price}
                     </span>
                     {book.originalPrice && (
-                      <span className="text-gray-500 line-through">
+                      <span className="text-gray-600 line-through font-medium">
                         ${book.originalPrice}
                       </span>
                     )}
                   </div>
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-gray-700 font-medium">
                     {book.pages} pages
                   </div>
                 </div>
                 
                 <div className="flex items-center justify-between mb-4">
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-gray-700 font-medium">
                     Available formats:
                   </div>
                   <div className="flex space-x-1">
                     {book.formats.map((format) => (
-                      <span key={format} className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">
+                      <span key={format} className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium border border-blue-200">
                         {format}
                       </span>
                     ))}
@@ -242,35 +247,35 @@ export default function BooksPage() {
 
         {/* About Section */}
         <div className="mt-16">
-          <div className="bg-gray-50 rounded-2xl p-8">
+          <div className="bg-gray-100 rounded-2xl p-8 border border-gray-300">
             <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">
               Why Choose My Books?
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-200">
                   <BookOpenIcon className="h-8 w-8 text-blue-600" />
                 </div>
-                <h4 className="text-lg font-semibold mb-2">Practical Examples</h4>
-                <p className="text-gray-600">
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Practical Examples</h4>
+                <p className="text-gray-700">
                   Real-world examples and hands-on projects to solidify your learning
                 </p>
               </div>
               <div className="text-center">
-                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-200">
                   <StarIcon className="h-8 w-8 text-green-600" />
                 </div>
-                <h4 className="text-lg font-semibold mb-2">Up-to-date Content</h4>
-                <p className="text-gray-600">
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Up-to-date Content</h4>
+                <p className="text-gray-700">
                   Latest techniques and best practices in modern web development
                 </p>
               </div>
               <div className="text-center">
-                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-purple-200">
                   <CalendarIcon className="h-8 w-8 text-purple-600" />
                 </div>
-                <h4 className="text-lg font-semibold mb-2">Lifetime Updates</h4>
-                <p className="text-gray-600">
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Lifetime Updates</h4>
+                <p className="text-gray-700">
                   Free updates as technologies evolve and new features are released
                 </p>
               </div>

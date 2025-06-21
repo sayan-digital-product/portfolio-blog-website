@@ -78,10 +78,10 @@ export default function VideosPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-100 mb-4">
             Video Content
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Educational videos, tutorials, and behind-the-scenes content
           </p>
         </div>
@@ -91,7 +91,7 @@ export default function VideosPage() {
           {videoCategories.map((category) => (
             <button
               key={category}
-              className="px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-red-600 hover:text-white transition-colors"
+              className="px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-800 hover:bg-red-600 hover:text-white transition-colors border border-gray-300"
             >
               {category}
             </button>
@@ -169,15 +169,15 @@ export default function VideosPage() {
               </div>
               <div className="p-6">
                 <div className="flex items-center space-x-2 mb-3">
-                  <span className="text-sm text-gray-500">{video.category}</span>
+                  <span className="text-sm text-gray-700 font-medium">{video.category}</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-red-600 transition-colors">
                   {video.title}
                 </h3>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-700 mb-4">
                   {video.description}
                 </p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
+                <div className="flex items-center justify-between text-sm text-gray-600">
                   <div className="flex items-center space-x-2">
                     <EyeIcon className="h-4 w-4" />
                     <span>{video.views} views</span>
@@ -198,10 +198,10 @@ export default function VideosPage() {
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
               Subscribe for More Content
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-700 mb-6">
               Get notified when I upload new videos and tutorials
             </p>
-            <button className="bg-red-600 text-white px-8 py-3 rounded-lg hover:bg-red-700 transition-colors">
+            <button className="bg-red-600 text-white font-medium px-8 py-3 rounded-lg hover:bg-red-700 transition-colors">
               Subscribe to Channel
             </button>
           </div>

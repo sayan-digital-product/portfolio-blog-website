@@ -38,7 +38,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                  className="text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
                 >
                   {item.name}
                 </Link>
@@ -48,7 +48,7 @@ export default function Navbar() {
               {showAdminLink && (
                 <Link
                   href="/admin/editor"
-                  className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1"
+                  className="text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1"
                   title="Article Editor"
                 >
                   <PencilSquareIcon className="h-4 w-4" />
@@ -62,7 +62,7 @@ export default function Navbar() {
           <div className="md:hidden">
             <button
               type="button"
-              className="text-gray-700 hover:text-blue-600"
+              className="text-gray-800 hover:text-blue-600"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <span className="sr-only">Open main menu</span>
@@ -83,7 +83,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium"
+                  className="text-gray-800 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.name}
@@ -94,7 +94,7 @@ export default function Navbar() {
               {showAdminLink && (
                 <Link
                   href="/admin/editor"
-                  className="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium flex items-center gap-2"
+                  className="text-gray-800 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium flex items-center gap-2"
                   onClick={() => setMobileMenuOpen(false)}
                   title="Article Editor"
                 >

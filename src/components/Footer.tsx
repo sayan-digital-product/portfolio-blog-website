@@ -25,18 +25,18 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
-            <h3 className="text-2xl font-bold text-blue-400 mb-4">Your Name</h3>
+            <h3 className="text-2xl font-bold text-blue-400 mb-4">Sayan Banerjee</h3>
             <p className="text-gray-300 mb-4">
               Welcome to my digital space where I share articles, videos, news, and books. 
               Join me on this journey of continuous learning and sharing knowledge.
             </p>
             <div className="flex items-center space-x-2 text-gray-300">
               <MapPinIcon className="h-5 w-5" />
-              <span>Your Location</span>
+              <span>Pune, India</span>
             </div>
             <div className="flex items-center space-x-2 text-gray-300 mt-2">
               <EnvelopeIcon className="h-5 w-5" />
-              <span>your.email@example.com</span>
+              <span>sayan.official87@gmail.com</span>
             </div>
           </div>
 
@@ -76,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p>&copy; {new Date().getFullYear()} Your Name. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Sayan Banerjee. All rights reserved.</p>
         </div>
       </div>
     </footer>

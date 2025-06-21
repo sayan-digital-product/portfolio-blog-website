@@ -53,10 +53,10 @@ export default function BlogPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-100 mb-4">
             Blog & Articles
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Insights, tutorials, and thoughts on web development, technology, and more
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function BlogPage() {
           {categories.map((category) => (
             <button
               key={category}
-              className="px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-blue-600 hover:text-white transition-colors"
+              className="px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-800 hover:bg-blue-600 hover:text-white transition-colors border border-gray-300"
             >
               {category}
             </button>
@@ -129,16 +129,16 @@ export default function BlogPage() {
               </div>
               <div className="p-6">
                 <div className="flex items-center space-x-2 mb-3">
-                  <TagIcon className="h-4 w-4 text-gray-400" />
-                  <span className="text-sm text-gray-500">{post.category}</span>
+                  <TagIcon className="h-4 w-4 text-gray-600" />
+                  <span className="text-sm text-gray-700 font-medium">{post.category}</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-700 mb-4">
                   {post.excerpt}
                 </p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
+                <div className="flex items-center justify-between text-sm text-gray-600">
                   <div className="flex items-center space-x-2">
                     <CalendarIcon className="h-4 w-4" />
                     <span>{new Date(post.date).toLocaleDateString()}</span>
@@ -155,7 +155,7 @@ export default function BlogPage() {
 
         {/* Load More */}
         <div className="text-center mt-12">
-          <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+          <button className="bg-blue-600 text-white font-medium px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
             Load More Articles
           </button>
         </div>

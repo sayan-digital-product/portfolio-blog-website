@@ -70,22 +70,22 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               What I Offer
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <h2 className="text-xl text-gray-700 max-w-2xl mx-auto">
               Discover different ways to connect with my content and learn something new
-            </p>
+            </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature) => (
               <Link
                 key={feature.name}
                 href={feature.href}
-                className="group block p-6 bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow"
+                className="group block p-6 bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow border border-gray-200"
               >
                 <div className={`inline-flex p-3 rounded-lg ${feature.bgColor} mb-4`}>
                   <feature.icon className={`h-6 w-6 ${feature.color}`} />
@@ -93,7 +93,7 @@ export default function Home() {
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
                   {feature.name}
                 </h3>
-                <p className="text-gray-600 text-sm">
+                <p className="text-gray-700 text-sm">
                   {feature.description}
                 </p>
               </Link>
@@ -107,14 +107,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-400 mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-200 mb-6">
                 About Me
               </h2>
-              <p className="text-lg text-gray-400 mb-6">
+              <p className="text-lg text-gray-200 mb-6">
                 I&apos;m passionate about sharing knowledge and helping others grow in their journey. 
                 Through my blog, videos, and books, I aim to make complex topics accessible and engaging.
               </p>
-              <p className="text-lg text-gray-400 mb-8">
+              <p className="text-lg text-gray-200 mb-8">
                 Whether you&apos;re a beginner looking to learn something new or an experienced professional 
                 seeking fresh perspectives, you&apos;ll find valuable content here.
               </p>

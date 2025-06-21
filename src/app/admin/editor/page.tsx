@@ -15,6 +15,7 @@ import {
   ExclamationTriangleIcon,
   ChevronUpDownIcon,
   CheckIcon,
+  PlusIcon,
 } from '@heroicons/react/24/outline';
 
 // Mock article data for editing
@@ -171,7 +172,7 @@ export default function ArticleEditorPage() {
               <button
                 onClick={() => handleSave('DRAFT')}
                 disabled={isSaving}
-                className="px-4 py-2 text-gray-800 bg-gray-100 border border-gray-300 rounded-lg hover:bg-gray-200 font-medium transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-gray-800 bg-green-400 border border-gray-300 rounded-lg hover:bg-gray-200 font-medium transition-colors disabled:opacity-50"
               >
                 {isSaving ? 'Saving...' : 'Save Draft'}
               </button>
@@ -305,9 +306,10 @@ export default function ArticleEditorPage() {
                     />
                     <button
                       onClick={handleAddTag}
-                      className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                      className="p-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center"
+                      title="Add tag"
                     >
-                      Add
+                      <PlusIcon className="h-5 w-5" />
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-2">

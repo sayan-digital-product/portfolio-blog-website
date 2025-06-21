@@ -56,14 +56,14 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen py-12">
+    <div className="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white min-h-screen py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-100 mb-4">
             Get In Touch
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-200 max-w-2xl mx-auto">
             Have a question, collaboration idea, or just want to say hello? I&apos;d love to hear from you!
           </p>
         </div>
@@ -71,7 +71,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-8">
+            <h2 className="text-2xl font-bold text-gray-200 mb-8">
               Let&apos;s Connect
             </h2>
             
@@ -81,8 +81,8 @@ export default function ContactPage() {
                   <EnvelopeIcon className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Email</h3>
-                  <p className="text-gray-600">your.email@example.com</p>
+                  <h3 className="font-semibold text-gray-200">Email</h3>
+                  <p className="text-gray-200">sayan.official87@gmail.com</p>
                 </div>
               </div>
               
@@ -91,8 +91,8 @@ export default function ContactPage() {
                   <MapPinIcon className="h-6 w-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Location</h3>
-                  <p className="text-gray-600">San Francisco, CA</p>
+                  <h3 className="font-semibold text-gray-200">Location</h3>
+                  <p className="text-gray-200">Pune, IN</p>
                 </div>
               </div>
               
@@ -101,42 +101,42 @@ export default function ContactPage() {
                   <ChatBubbleLeftRightIcon className="h-6 w-6 text-purple-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Response Time</h3>
-                  <p className="text-gray-600">Usually within 24 hours</p>
+                  <h3 className="font-semibold text-gray-200">Response Time</h3>
+                  <p className="text-gray-200">Usually within 24 hours</p>
                 </div>
               </div>
             </div>
 
             {/* Social Links */}
             <div className="mt-12">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-gray-300 mb-4">
                 Follow Me
               </h3>
               <div className="flex space-x-4">
                 <a
                   href="#"
-                  className="bg-gray-100 hover:bg-gray-200 p-3 rounded-lg transition-colors"
+                  className="bg-gray-200 hover:bg-gray-300 p-3 rounded-lg transition-colors border border-gray-300"
                   aria-label="Twitter"
                 >
                   <span className="text-2xl">🐦</span>
                 </a>
                 <a
                   href="#"
-                  className="bg-gray-100 hover:bg-gray-200 p-3 rounded-lg transition-colors"
+                  className="bg-gray-200 hover:bg-gray-300 p-3 rounded-lg transition-colors border border-gray-300"
                   aria-label="LinkedIn"
                 >
                   <span className="text-2xl">💼</span>
                 </a>
                 <a
                   href="#"
-                  className="bg-gray-100 hover:bg-gray-200 p-3 rounded-lg transition-colors"
+                  className="bg-gray-200 hover:bg-gray-300 p-3 rounded-lg transition-colors border border-gray-300"
                   aria-label="GitHub"
                 >
                   <span className="text-2xl">💻</span>
                 </a>
                 <a
                   href="#"
-                  className="bg-gray-100 hover:bg-gray-200 p-3 rounded-lg transition-colors"
+                  className="bg-gray-200 hover:bg-gray-300 p-3 rounded-lg transition-colors border border-gray-300"
                   aria-label="YouTube"
                 >
                   <span className="text-2xl">📺</span>
@@ -146,23 +146,23 @@ export default function ContactPage() {
 
             {/* FAQ */}
             <div className="mt-12">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-gray-300 mb-4">
                 Frequently Asked
               </h3>
               <div className="space-y-4">
-                <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="bg-gray-100 p-4 rounded-lg border border-gray-300">
                   <h4 className="font-semibold text-gray-900 mb-2">
                     Do you offer consulting services?
                   </h4>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-gray-700 text-sm">
                     Yes, I offer limited consulting for web development projects. Please reach out with your requirements.
                   </p>
                 </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="bg-gray-100 p-4 rounded-lg border border-gray-300">
                   <h4 className="font-semibold text-gray-900 mb-2">
                     Can you speak at my event?
                   </h4>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-gray-700 text-sm">
                     I&apos;m always interested in speaking opportunities. Send me details about your event and I&apos;ll get back to you.
                   </p>
                 </div>
@@ -206,11 +206,11 @@ export default function ContactPage() {
                 <Transition
                   show={isSubmitted}
                   as={Fragment}
-                  enter="transform transition duration-500 delay-400"
+                  enter="transform transition duration-500 delay-200"
                   enterFrom="opacity-0 translate-y-4"
                   enterTo="opacity-100 translate-y-0"
                 >
-                  <p className="text-gray-600">
+                  <p className="text-gray-700">
                     Thank you for reaching out. I&apos;ll get back to you soon!
                   </p>
                 </Transition>
@@ -234,7 +234,7 @@ export default function ContactPage() {
                 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="name" className="block text-sm font-semibold text-gray-800 mb-2">
                       Name *
                     </label>
                     <input
@@ -250,7 +250,7 @@ export default function ContactPage() {
                   </div>
                   
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="email" className="block text-sm font-semibold text-gray-800 mb-2">
                       Email *
                     </label>
                     <input
@@ -266,7 +266,7 @@ export default function ContactPage() {
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-gray-800 mb-2">
                       Subject *
                     </label>
                     <Listbox 
@@ -279,7 +279,7 @@ export default function ContactPage() {
                             {subjectOptions.find(option => option.id === formData.subject)?.name || subjectOptions[0].name}
                           </span>
                           <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                            <ChevronUpDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
+                            <ChevronUpDownIcon className="h-5 w-5 text-gray-600" aria-hidden="true" />
                           </span>
                         </Listbox.Button>
                         <Transition
@@ -320,7 +320,7 @@ export default function ContactPage() {
                   </div>
                   
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="message" className="block text-sm font-semibold text-gray-800 mb-2">
                       Message *
                     </label>
                     <textarea
@@ -352,7 +352,7 @@ export default function ContactPage() {
                   </Transition>
                 </form>
                 
-                <p className="text-sm text-gray-500 mt-4">
+                <p className="text-sm text-gray-700 mt-4">
                   * Required fields. I&apos;ll respond within 24 hours.
                 </p>
               </div>

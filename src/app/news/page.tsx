@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CalendarIcon, ArrowTopRightOnSquareIcon, MegaphoneIcon } from '@heroicons/react/24/outline';
+import { CalendarIcon, MegaphoneIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 
 const newsItems = [
   {
@@ -147,7 +147,7 @@ export default function NewsPage() {
 
         {/* News Timeline */}
         <div className="space-y-8">
-          <h2 className="text-3xl font-bold text-gray-200 mb-8">Recent Updates</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">Recent Updates</h2>
           
           {newsItems.slice(1).map((item, index) => (
             <div key={item.id} className="relative">
@@ -163,7 +163,7 @@ export default function NewsPage() {
                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${getTypeColor(item.type)}`}>
                         {item.type.charAt(0).toUpperCase() + item.type.slice(1)}
                       </span>
-                      <div className="flex items-center space-x-2 text-sm text-gray-500">
+                      <div className="flex items-center space-x-2 text-sm text-gray-600">
                         <CalendarIcon className="h-4 w-4" />
                         <span>{new Date(item.date).toLocaleDateString()}</span>
                       </div>
@@ -177,7 +177,7 @@ export default function NewsPage() {
                   <h3 className="text-xl font-semibold text-gray-900 mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 mb-4">
+                  <p className="text-gray-700 mb-4">
                     {item.description}
                   </p>
                   {item.link && item.link !== '#' && (
