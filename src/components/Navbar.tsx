@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { Bars3Icon, XMarkIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
+import { useAuth, canAccessEditor } from '../lib/auth';
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -15,6 +16,10 @@ const navigation = [
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isAuthenticated } = useAuth();
+  
+  // Check if user can access admin editor
+  const showAdminLink = isAuthenticated && user && canAccessEditor(user.role);
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -22,7 +27,7 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
             <Link href="/" className="text-2xl font-bold text-blue-600">
-              Your Name
+              Sayan Banerjee
             </Link>
           </div>
           
@@ -38,6 +43,18 @@ export default function Navbar() {
                   {item.name}
                 </Link>
               ))}
+              
+              {/* Admin link - only show for users with editor access */}
+              {showAdminLink && (
+                <Link
+                  href="/admin/editor"
+                  className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1"
+                  title="Article Editor"
+                >
+                  <PencilSquareIcon className="h-4 w-4" />
+                  Admin
+                </Link>
+              )}
             </div>
           </div>
 
@@ -72,6 +89,19 @@ export default function Navbar() {
                   {item.name}
                 </Link>
               ))}
+              
+              {/* Admin link for mobile - only show for users with editor access */}
+              {showAdminLink && (
+                <Link
+                  href="/admin/editor"
+                  className="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium flex items-center gap-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                  title="Article Editor"
+                >
+                  <PencilSquareIcon className="h-5 w-5" />
+                  Admin
+                </Link>
+              )}
             </div>
           </div>
         )}

@@ -63,12 +63,12 @@ export default function ArticleEditorPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <ExclamationTriangleIcon className="h-16 w-16 text-red-500 mx-auto mb-4" />
+          <ExclamationTriangleIcon className="h-16 w-16 text-red-600 mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Access Denied</h1>
-          <p className="text-gray-600 mb-4">You don&apos;t have permission to access the article editor.</p>
+          <p className="text-gray-700 mb-4">You don&apos;t have permission to access the article editor.</p>
           <button
             onClick={() => router.push('/blog')}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            className="bg-blue-600 text-white font-medium px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
           >
             Go to Blog
           </button>
@@ -149,20 +149,20 @@ export default function ArticleEditorPage() {
             <div className="flex items-center space-x-4">
               <button
                 onClick={() => router.push('/blog')}
-                className="flex items-center text-gray-600 hover:text-gray-900"
+                className="flex items-center text-gray-700 hover:text-blue-600 font-medium transition-colors"
               >
-                <ArrowLeftIcon className="h-5 w-5 mr-2" />
+                <ArrowLeftIcon className="h-5 w-5 mr-2 text-gray-800" />
                 Back to Blog
               </button>
-              <div className="h-6 border-l border-gray-300"></div>
-              <h1 className="text-xl font-semibold text-gray-900">
+              <div className="h-6 border-l border-gray-400"></div>
+              <h1 className="text-xl font-bold text-gray-900">
                 New Article
               </h1>
             </div>
 
             <div className="flex items-center space-x-3">
               {saveMessage && (
-                <div className="flex items-center text-green-600 text-sm">
+                <div className="flex items-center text-green-700 text-sm font-medium bg-green-50 px-3 py-1 rounded-md">
                   <CheckCircleIcon className="h-4 w-4 mr-1" />
                   {saveMessage}
                 </div>
@@ -171,7 +171,7 @@ export default function ArticleEditorPage() {
               <button
                 onClick={() => handleSave('DRAFT')}
                 disabled={isSaving}
-                className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-gray-800 bg-gray-100 border border-gray-300 rounded-lg hover:bg-gray-200 font-medium transition-colors disabled:opacity-50"
               >
                 {isSaving ? 'Saving...' : 'Save Draft'}
               </button>
@@ -180,7 +180,7 @@ export default function ArticleEditorPage() {
                 <button
                   onClick={() => handleSave('PUBLISHED')}
                   disabled={isSaving || !article.title || !article.content}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+                  className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSaving ? 'Publishing...' : 'Publish'}
                 </button>
@@ -203,7 +203,7 @@ export default function ArticleEditorPage() {
                   placeholder="Article title..."
                   value={article.title || ''}
                   onChange={(e) => setArticle(prev => ({ ...prev, title: e.target.value }))}
-                  className="w-full text-3xl font-bold text-gray-900 placeholder-gray-400 border-none outline-none resize-none"
+                  className="w-full text-3xl font-bold text-gray-900 placeholder-gray-500 border-none outline-none resize-none"
                 />
               </div>
 
@@ -213,7 +213,7 @@ export default function ArticleEditorPage() {
                   placeholder="Write a brief excerpt or summary..."
                   value={article.excerpt || ''}
                   onChange={(e) => setArticle(prev => ({ ...prev, excerpt: e.target.value }))}
-                  className="w-full text-gray-600 placeholder-gray-400 border-none outline-none resize-none"
+                  className="w-full text-gray-700 placeholder-gray-500 border-none outline-none resize-none"
                   rows={3}
                 />
               </div>
@@ -234,11 +234,11 @@ export default function ArticleEditorPage() {
             <div className="space-y-6">
               {/* Article Settings */}
               <div className="bg-white rounded-lg shadow-sm p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Article Settings</h3>
+                <h3 className="text-lg font-bold text-gray-900 mb-4">Article Settings</h3>
                 
                 {/* Category */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">
                     Category
                   </label>
                   <Listbox 
@@ -246,10 +246,10 @@ export default function ArticleEditorPage() {
                     onChange={(value) => setArticle(prev => ({ ...prev, category: value }))}
                   >
                     <div className="relative">
-                      <Listbox.Button className="relative w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-left focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer">
+                      <Listbox.Button className="relative w-full px-3 py-2 border border-gray-400 rounded-lg bg-white text-left text-gray-900 font-medium focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer hover:border-gray-500 transition-colors">
                         <span className="block truncate">{article.category || categories[0]}</span>
                         <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                          <ChevronUpDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
+                          <ChevronUpDownIcon className="h-5 w-5 text-gray-600" aria-hidden="true" />
                         </span>
                       </Listbox.Button>
                       <Transition
@@ -291,7 +291,7 @@ export default function ArticleEditorPage() {
 
                 {/* Tags */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">
                     Tags
                   </label>
                   <div className="flex space-x-2 mb-2">
@@ -301,11 +301,11 @@ export default function ArticleEditorPage() {
                       value={tagInput}
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && handleAddTag()}
-                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="flex-1 px-3 py-2 border border-gray-400 rounded-lg text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     />
                     <button
                       onClick={handleAddTag}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
                     >
                       Add
                     </button>
@@ -330,7 +330,7 @@ export default function ArticleEditorPage() {
 
                 {/* Featured Image */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">
                     Featured Image URL
                   </label>
                   <input
@@ -338,13 +338,13 @@ export default function ArticleEditorPage() {
                     placeholder="https://example.com/image.jpg"
                     value={article.image || ''}
                     onChange={(e) => setArticle(prev => ({ ...prev, image: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-400 rounded-lg text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                 </div>
 
                 {/* Status */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">
                     Status
                   </label>
                   <span className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${
@@ -360,23 +360,23 @@ export default function ArticleEditorPage() {
               </div>
 
               {/* Article Stats */}
-              <div className="bg-white rounded-lg shadow-sm p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Statistics</h3>
+              <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                <h3 className="text-lg font-bold text-gray-900 mb-4">Statistics</h3>
                 
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Words:</span>
-                    <span className="font-medium">
+                    <span className="text-gray-700 font-medium">Words:</span>
+                    <span className="font-bold text-gray-900">
                       {article.content ? article.content.split(' ').length : 0}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Read Time:</span>
-                    <span className="font-medium">{article.readTime || '0 min read'}</span>
+                    <span className="text-gray-700 font-medium">Read Time:</span>
+                    <span className="font-bold text-gray-900">{article.readTime || '0 min read'}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Characters:</span>
-                    <span className="font-medium">
+                    <span className="text-gray-700 font-medium">Characters:</span>
+                    <span className="font-bold text-gray-900">
                       {article.content ? article.content.length : 0}
                     </span>
                   </div>
@@ -384,26 +384,26 @@ export default function ArticleEditorPage() {
               </div>
 
               {/* Quick Actions */}
-              <div className="bg-white rounded-lg shadow-sm p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+              <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                <h3 className="text-lg font-bold text-gray-900 mb-4">Quick Actions</h3>
                 
                 <div className="space-y-2">
                   <button 
                     onClick={() => setShowPreview(true)}
-                    className="w-full flex items-center px-3 py-2 text-left text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
+                    className="w-full flex items-center px-3 py-2 text-left text-gray-800 font-medium hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors border border-transparent hover:border-blue-200"
                   >
-                    <EyeIcon className="h-4 w-4 mr-3" />
+                    <EyeIcon className="h-5 w-5 mr-3 text-gray-700" />
                     Preview Article
                   </button>
-                  <button className="w-full flex items-center px-3 py-2 text-left text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
-                    <DocumentDuplicateIcon className="h-4 w-4 mr-3" />
+                  <button className="w-full flex items-center px-3 py-2 text-left text-gray-800 font-medium hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors border border-transparent hover:border-blue-200">
+                    <DocumentDuplicateIcon className="h-5 w-5 mr-3 text-gray-700" />
                     Duplicate Article
                   </button>
                   <button 
                     onClick={() => setShowDeleteModal(true)}
-                    className="w-full flex items-center px-3 py-2 text-left text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    className="w-full flex items-center px-3 py-2 text-left text-red-700 font-medium hover:bg-red-50 hover:text-red-800 rounded-lg transition-colors border border-transparent hover:border-red-200"
                   >
-                    <TrashIcon className="h-4 w-4 mr-3" />
+                    <TrashIcon className="h-5 w-5 mr-3 text-red-600" />
                     Delete Article
                   </button>
                 </div>

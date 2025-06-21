@@ -107,14 +107,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-400 mb-6">
                 About Me
               </h2>
-              <p className="text-lg text-gray-600 mb-6">
+              <p className="text-lg text-gray-400 mb-6">
                 I&apos;m passionate about sharing knowledge and helping others grow in their journey. 
                 Through my blog, videos, and books, I aim to make complex topics accessible and engaging.
               </p>
-              <p className="text-lg text-gray-600 mb-8">
+              <p className="text-lg text-gray-400 mb-8">
                 Whether you&apos;re a beginner looking to learn something new or an experienced professional 
                 seeking fresh perspectives, you&apos;ll find valuable content here.
               </p>
@@ -136,7 +136,7 @@ export default function Home() {
                   <input
                     type="email"
                     placeholder="Enter your email"
-                    className="flex-1 px-4 py-2 rounded-lg text-gray-900"
+                    className="flex-1 px-4 py-2 rounded-lg text-gray-900 border border-gray-300"
                   />
                   <button className="bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
                     Subscribe

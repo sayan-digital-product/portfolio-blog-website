@@ -10,12 +10,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name - Portfolio",
+  title: "Sayan Banerjee - Portfolio",
   description: "Personal portfolio website featuring articles, videos, news, and books",
   keywords: ["portfolio", "blog", "articles", "videos", "books", "developer"],
-  authors: [{ name: "Your Name" }],
+  authors: [{ name: "Sayan Banerjee" }],
   openGraph: {
-    title: "Your Name - Portfolio",
+    title: "Sayan Banerjee - Portfolio",
     description: "Personal portfolio website featuring articles, videos, news, and books",
     type: "website",
   },
