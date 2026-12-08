@@ -1,37 +1,38 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "../components/Navbar";
+import Clarity from "../components/Clarity";
 import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
+import { profile } from "../content/profile";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument" });
+
+const title = `${profile.name} · ${profile.title} · ${profile.focus}`;
 
 export const metadata: Metadata = {
-  title: "Sayan Banerjee - Portfolio",
-  description: "Personal portfolio website featuring articles, videos, news, and books",
-  keywords: ["portfolio", "blog", "articles", "videos", "books", "developer"],
-  authors: [{ name: "Sayan Banerjee" }],
-  openGraph: {
-    title: "Sayan Banerjee - Portfolio",
-    description: "Personal portfolio website featuring articles, videos, news, and books",
-    type: "website",
-  },
+  metadataBase: new URL("https://sayanbanerjee.in"),
+  title,
+  description: profile.summary,
+  keywords: ["enterprise architecture", "generative AI", "solution architect", "fintech", "modernisation"],
+  authors: [{ name: profile.name }],
+  openGraph: { title, description: profile.summary, type: "profile" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#050507", colorScheme: "dark" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased bg-white text-gray-900 dark:bg-gray-900 dark:text-white`}>
+    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
+      <body id="top" className="font-sans antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black">
+          Skip to content
+        </a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
+        <Clarity />
       </body>
     </html>
   );
