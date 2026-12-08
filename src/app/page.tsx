@@ -4,6 +4,7 @@ import { ArrowUpRight, Award, Mail, Plus } from "lucide-react";
 import CopyEmail from "../components/CopyEmail";
 import ResumeButton from "../components/ResumeButton";
 import SpotlightCard from "../components/SpotlightCard";
+import StructuredData from "../components/StructuredData";
 import {
   agenticDevelopment,
   certifications,
@@ -84,6 +85,7 @@ function CertificationCard({ cert }: { cert: Certification }) {
 export default function Home() {
   return (
     <>
+      <StructuredData />
       {/* Hero */}
       <section className="relative -mt-32 overflow-hidden px-4 pt-52 pb-24 text-center sm:px-8 md:-mt-20 md:pt-40 lg:text-left">
         <div aria-hidden className="aurora -top-64 h-[900px] w-[900px] opacity-40" />
@@ -93,7 +95,7 @@ export default function Home() {
             <div aria-hidden className="portrait-halo absolute inset-0" />
             <Image
               src={profile.photo}
-              alt={`Portrait of ${profile.name}`}
+              alt={`${profile.name}, ${profile.title}`}
               width={880}
               height={880}
               sizes="(min-width: 1024px) 500px, (min-width: 640px) 320px, 256px"
