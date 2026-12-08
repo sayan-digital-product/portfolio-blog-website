@@ -92,6 +92,20 @@ body {
     animation: spin 24s linear infinite;
   }
 
+  /* The cut-out dissolves into the page instead of sitting in a frame. */
+  .portrait {
+    mask-image:
+      linear-gradient(to bottom, #000 62%, transparent 99%),
+      linear-gradient(to right, transparent 0, #000 30%);
+    mask-composite: intersect;
+  }
+  .portrait-halo {
+    background:
+      radial-gradient(circle at 42% 36%, rgb(139 92 246 / 0.45), transparent 48%),
+      radial-gradient(circle at 70% 48%, rgb(34 211 238 / 0.28), transparent 46%);
+    filter: blur(24px);
+  }
+
   .grid-lines {
     background-image:
       linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),

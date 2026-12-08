@@ -10,6 +10,7 @@ export const profile = {
   email: "sayan.official87@gmail.com",
   linkedin: "https://www.linkedin.com/in/sayan-banerjee-0007",
   resume: "/Sayan_Banerjee_Resume.pdf",
+  photo: "/portrait.png",
   blog: "https://banerjeespeaks.com",
   summary:
     "15 years in fintech, banking and enterprise technology, providing solution architecture and technical direction across applications and products.",

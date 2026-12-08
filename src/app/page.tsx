@@ -85,25 +85,47 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative -mt-32 overflow-hidden px-4 pt-52 pb-24 text-center sm:px-8 md:-mt-20 md:pt-40">
+      <section className="relative -mt-32 overflow-hidden px-4 pt-52 pb-24 text-center sm:px-8 md:-mt-20 md:pt-40 lg:text-left">
         <div aria-hidden className="aurora -top-64 h-[900px] w-[900px] opacity-40" />
         <div aria-hidden className="grid-lines absolute inset-0" />
-        <div className="relative mx-auto max-w-[1100px]">
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-soft">
-            <span aria-hidden className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-green-400" />
-            {profile.role} at {profile.company} · {profile.location}
-          </p>
-          <h1 className="text-fade mt-7 text-balance text-[clamp(42px,7.4vw,100px)] leading-[0.98] font-semibold tracking-[-0.055em]">
-            Technology leadership for the <span className="serif text-gradient whitespace-nowrap">AI era</span>
-          </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-            <span className="text-white">{profile.name}</span>, {profile.title} in {profile.focus}. {profile.summary}
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3.5">
-            <ResumeButton />
-            <a href="#leadership" className="pill pill-ghost">
-              How I lead
-            </a>
+        <div className="relative mx-auto grid max-w-[1136px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
+          <div className="relative mx-auto -mt-6 -mb-12 w-64 sm:w-80 lg:my-0 lg:w-[118%] lg:justify-self-center">
+            <div aria-hidden className="portrait-halo absolute inset-0" />
+            <Image
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              width={880}
+              height={880}
+              sizes="(min-width: 1024px) 500px, (min-width: 640px) 320px, 256px"
+              priority
+              className="portrait relative h-auto w-full"
+            />
+          </div>
+          <div>
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-soft">
+              <span aria-hidden className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-green-400" />
+              {profile.role} at {profile.company} · {profile.location}
+            </p>
+            <h1 className="mt-7">
+              <span className="text-fade block pb-1 text-[clamp(44px,6.4vw,82px)] leading-[1.08] font-semibold tracking-[-0.055em]">
+                {profile.name}
+              </span>{" "}
+              <span className="mt-3 block text-balance text-[clamp(26px,3.2vw,40px)] leading-[1.15] font-medium tracking-[-0.035em] text-soft">
+                Modern architecture. Practical AI. <span className="serif text-gradient whitespace-nowrap">Stronger teams.</span>
+              </span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl lg:mx-0">
+              <span className="text-white">
+                {profile.title} in {profile.focus}.
+              </span>{" "}
+              {profile.summary}
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3.5 lg:justify-start">
+              <ResumeButton />
+              <a href="#leadership" className="pill pill-ghost">
+                How I lead
+              </a>
+            </div>
           </div>
         </div>
       </section>
