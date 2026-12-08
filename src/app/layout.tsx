@@ -9,15 +9,28 @@ import { profile } from "../content/profile";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument" });
 
-const title = `${profile.name} · ${profile.title} · ${profile.focus}`;
+const title = profile.seoTitle;
+const description = profile.seoDescription;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sayanbanerjee.in"),
+  metadataBase: new URL(profile.url),
   title,
-  description: profile.summary,
-  keywords: ["enterprise architecture", "generative AI", "solution architect", "fintech", "modernisation"],
-  authors: [{ name: profile.name }],
-  openGraph: { title, description: profile.summary, type: "profile" },
+  description,
+  authors: [{ name: profile.name, url: profile.url }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: profile.name,
+    locale: "en_IN",
+    type: "profile",
+    firstName: "Sayan",
+    lastName: "Banerjee",
+  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
 export const viewport: Viewport = { themeColor: "#050507", colorScheme: "dark" };
