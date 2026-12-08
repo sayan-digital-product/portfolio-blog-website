@@ -1,110 +1,47 @@
-'use client';
+import { ArrowUpRight } from "lucide-react";
+import { profile } from "../content/profile";
+import ResumeButton from "./ResumeButton";
 
-import Link from 'next/link';
-import { useState } from 'react';
-import { Bars3Icon, XMarkIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
-import { useAuth, canAccessEditor } from '../lib/auth';
-
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Blog', href: '/blog' },
-  { name: 'Videos', href: '/videos' },
-  { name: 'News', href: '/news' },
-  { name: 'Books', href: '/books' },
-  { name: 'Contact', href: '/contact' },
+const links = [
+  { name: "Leadership", href: "#leadership" },
+  { name: "Work", href: "#initiatives" },
+  { name: "Experience", href: "#experience" },
+  { name: "Credentials", href: "#credentials" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, isAuthenticated } = useAuth();
-  
-  // Check if user can access admin editor
-  const showAdminLink = isAuthenticated && user && canAccessEditor(user.role);
-
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Top">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center">
-            <Link href="/" className="text-2xl font-bold text-blue-600">
-              Sayan Banerjee
-            </Link>
-          </div>
-          
-          {/* Desktop navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                >
-                  {item.name}
-                </Link>
-              ))}
-              
-              {/* Admin link - only show for users with editor access */}
-              {showAdminLink && (
-                <Link
-                  href="/admin/editor"
-                  className="text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1"
-                  title="Article Editor"
-                >
-                  <PencilSquareIcon className="h-4 w-4" />
-                  Admin
-                </Link>
-              )}
-            </div>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              type="button"
-              className="text-gray-800 hover:text-blue-600"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+    <header className="sticky top-4 z-40 px-4">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex w-full max-w-max flex-wrap items-center justify-center gap-x-6 gap-y-1 rounded-[32px] border border-white/10 bg-[#14141a]/80 py-2 pr-2 pl-5 text-sm font-medium text-muted backdrop-blur-xl"
+      >
+        <a href="#top" className="mr-auto text-base font-bold text-white md:mr-0">
+          {profile.name}
+        </a>
+        <ul className="order-last -ml-3 flex w-[calc(100%+0.75rem)] flex-wrap justify-center gap-x-1.5 md:order-none md:ml-0 md:w-auto md:gap-x-6">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} className="block py-2 text-xs transition-colors hover:text-white md:text-sm">
+                {link.name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href={profile.blog}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-0.5 py-2 text-xs transition-colors hover:text-white md:text-sm"
             >
-              <span className="sr-only">Open main menu</span>
-              {mobileMenuOpen ? (
-                <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Bars3Icon className="h-6 w-6" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-800 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              
-              {/* Admin link for mobile - only show for users with editor access */}
-              {showAdminLink && (
-                <Link
-                  href="/admin/editor"
-                  className="text-gray-800 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium flex items-center gap-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                  title="Article Editor"
-                >
-                  <PencilSquareIcon className="h-5 w-5" />
-                  Admin
-                </Link>
-              )}
-            </div>
-          </div>
-        )}
+              Blog
+              <ArrowUpRight size={13} aria-hidden className="hidden md:block" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+        <ResumeButton label="Resume" className="pill pill-solid pill-small" />
       </nav>
     </header>
   );
