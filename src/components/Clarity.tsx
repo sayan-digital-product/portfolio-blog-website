@@ -1,9 +1,9 @@
 import Script from "next/script";
 
-const PROJECT_ID = "oojcoik74b";
+const PROJECT_ID = "nsxfosed8s";
 
-// Microsoft Clarity, carried over from the previous site. Runs only on the live
-// domain, so local and preview builds are not recorded.
+// Microsoft Clarity analytics. Runs only on the live domain, so local and
+// preview builds are not recorded.
 export default function Clarity() {
   return (
     <Script id="ms-clarity" strategy="afterInteractive">
