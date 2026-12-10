@@ -69,21 +69,21 @@ export const initiatives = [
     colors: ["#34D399", "#60A5FA"],
   },
   {
-    title: "SDLC Copilot",
+    title: "AI-led software delivery",
     category: "Generative AI for software delivery",
     summary:
-      "An enterprise-oriented AI initiative that generates user stories, test cases and test scripts from organisational knowledge and context.",
+      "An enterprise AI initiative applying agentic development to software delivery, grounded in organisational knowledge and context.",
     contribution: "Contributed across architecture, implementation and product strategy.",
     tags: ["Knowledge management", "RAG", "LLM integration", "Agentic workflows", "Quality evaluation"],
     flow: [
       { label: "Inputs", items: ["Enterprise knowledge", "Contextual information"] },
       { label: "Orchestration", items: ["Generate", "Refine", "Research"] },
-      { label: "Outputs", items: ["User stories", "Test cases", "Test scripts"] },
+      { label: "Outputs", items: ["Planning artefacts", "Quality artefacts"] },
     ],
     colors: ["#8B5CF6", "#22D3EE"],
   },
   {
-    title: "AI Document Generator",
+    title: "Knowledge-driven documentation",
     category: "Business & technology documentation",
     summary:
       "Generative AI for knowledge-intensive documentation, turning structured inputs and enterprise context into contextual documents.",
@@ -92,7 +92,7 @@ export const initiatives = [
     flow: [
       { label: "Inputs", items: ["Structured inputs", "Enterprise context"] },
       { label: "Generation", items: ["LLM-based drafting"] },
-      { label: "Outputs", items: ["Statements of Work", "RFPs", "Solution Design Documents"] },
+      { label: "Outputs", items: ["Business documents", "Technical documents"] },
     ],
     colors: ["#F472B6", "#FB923C"],
   },
@@ -108,7 +108,7 @@ export const experience = [
       "Provided solution architecture and technical direction for scalability, maintainability, technology consistency and enterprise architecture objectives.",
       "Contributed to multiple enterprise modernisation programmes across applications and products.",
       "Evaluated technology options with product, engineering and business stakeholders and translated requirements into end-to-end solutions.",
-      "Contributed across architecture, implementation and product strategy for SDLC Copilot and the AI Document Generator.",
+      "Contributed across architecture, implementation and product strategy for Generative AI initiatives in software delivery and documentation.",
       "Worked on knowledge-driven AI (RAG, LLM integration, agentic workflows) and explored LangGraph-based orchestration.",
       "Contributed to enterprise-wide CoE initiatives spanning architecture practices, engineering enablement and reusable capabilities.",
     ],
