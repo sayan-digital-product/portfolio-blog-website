@@ -51,7 +51,7 @@ function CertificationCard({ cert }: { cert: Certification }) {
   const body = (
     <>
       {cert.badge ? (
-        <Image src={cert.badge} alt="" width={56} height={56} className="h-14 w-14 shrink-0 object-contain" />
+        <Image src={cert.badge.src} alt={cert.badge.alt} width={128} height={128} className="h-32 w-32 shrink-0 object-contain" />
       ) : (
         <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/5 text-accent2">
           <Award size={26} />
@@ -60,7 +60,7 @@ function CertificationCard({ cert }: { cert: Certification }) {
       <span className="flex-1">
         <span className="block leading-snug font-semibold">{cert.name}</span>
         <span className="mt-1.5 block text-[13px] text-muted">
-          {cert.issuer} · {cert.date}
+          {[cert.issuer, cert.date].filter(Boolean).join(" · ")}
         </span>
         {cert.url && (
           <span className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-accent2">
@@ -71,7 +71,7 @@ function CertificationCard({ cert }: { cert: Certification }) {
       </span>
     </>
   );
-  const card = "flex w-full items-start gap-4 rounded-[24px] border border-white/10 bg-[#0e0e13] p-5";
+  const card = `flex w-full gap-4 rounded-[24px] border border-white/10 bg-[#0e0e13] p-5 ${cert.badge ? "items-center" : "items-start"}`;
 
   return cert.url ? (
     <a href={cert.url} target="_blank" rel="noopener noreferrer" className={`${card} transition-colors hover:border-white/30`}>
