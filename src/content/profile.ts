@@ -174,15 +174,27 @@ export const languages = ["English", "Hindi"];
 export type Certification = {
   name: string;
   issuer: string;
-  date: string;
+  date?: string;
   url?: string;
-  /** Optional badge image in /public, e.g. "/badges/finops.png". */
-  badge?: string;
+  /** Optional official badge, shown unaltered. `src` is in /public; `alt` is the text printed on it. */
+  badge?: { src: string; alt: string };
 };
 
 // Source: the LinkedIn profile. LinkedIn Learning certificates are intentionally left out.
-// Add new ones (such as FinOps) at the top of a group once earned.
+// Add new ones at the top of a group once earned.
 export const certifications: { group: string; items: Certification[] }[] = [
+  {
+    group: "FinOps",
+    items: [
+      {
+        name: "FinOps Trained: AI Value L1",
+        issuer: "The Linux Foundation",
+        date: "Dec 2026",
+        url: "https://www.credly.com/badges/1abf0a73-2a44-4598-a312-295cdfba66b2",
+        badge: { src: "/badges/finops-ai-value-l1.webp", alt: "FinOps Trained, AI Value L1 badge" },
+      },
+    ],
+  },
   {
     group: "DeepLearning.AI",
     items: [

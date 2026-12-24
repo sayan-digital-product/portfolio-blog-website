@@ -19,5 +19,5 @@ Open http://localhost:3000.
 
 ## Adding a certification or badge
 
-1. Save the badge image to `public/badges/` (for example `finops.png`).
-2. Add an entry to `certifications` in `src/content/profile.ts` with `name`, `issuer`, `date`, `url` and `badge: "/badges/finops.png"`.
+1. Save the badge image to `public/badges/` (for example `finops-ai-value-l1.webp`).
+2. Add an entry to `certifications` in `src/content/profile.ts` with `name`, `issuer`, `date`, `url` and `badge: { src: "/badges/finops-ai-value-l1.webp", alt: "<text on the badge>" }`. `date` and `url` are optional.
